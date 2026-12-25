@@ -9,7 +9,7 @@ const siteNav = document.querySelector("#siteNav");
 function setMenu(isOpen) {
 
     // 메뉴를 보이고 숨기는 일은 CSS가 aria-expanded 값을 보고 처리한다.
-    menuToggle.setAttribute("aria-expanded", String(isOpen))
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
     menuToggle.textContent = isOpen ? "닫기" : "메뉴";
 }
 
@@ -19,14 +19,14 @@ function isMenuOpen() {
 
 menuToggle.addEventListener("click", () => {
     setMenu(!isMenuOpen());
-})
+});
 
 // 메뉴에서 링크를 누르면 닫는다.
 siteNav.addEventListener("click", (event) => {
     if (event.target.closest("a")) {
         setMenu(false);
     }
-})
+});
 
 // Esc 키로도 닫을 수 있다.
 document.addEventListener("keydown", (event) => {
@@ -34,7 +34,7 @@ document.addEventListener("keydown", (event) => {
         setMenu(false);
         menuToggle.focus();
     }
-})
+});
 
 /* ---------- 꽃 종류 필터 ---------- */
 const filterButtons = document.querySelectorAll("#filters button");
@@ -51,11 +51,11 @@ function filterFlowers(category) {
     flowerCards.forEach((card) => {
         const isMatch = category === "all" || card.dataset.category === category;
         card.hidden = !isMatch;
-    })
+    });
 }
 
 filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
         filterFlowers(button.dataset.filter);
-    })
+    });
 });
