@@ -1,0 +1,198 @@
+/* 차분한 버전: 유칼립투스 초록, 안개 회색, 마른 장미색 */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap");
+
+/* 색은 여기서만 바꾸면 전체에 적용됩니다 */
+:root {
+    --bg: #f1f3f0;
+    --bg-deep: #dfe5df;
+    --text: #25302a;
+    --text-soft: #56625b;
+    --main: #435a4d;
+    --main-dark: #2c3e34;
+    --rose: #7d5563;
+    --line: #bcc7bf;
+    --photo: #c3cec6;   /* 사진이 없을 때 보이는 색 */
+    --side: max(1.25rem, calc((100% - 64rem) / 2));
+}
+
+/* 기본 */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.85;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3, .logo {
+    font-weight: 500;
+    line-height: 1.45;
+}
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h3 { font-size: 1.1875rem; }
+a { color: var(--main); text-underline-offset: 0.3em; }
+img { display: block; width: 100%; object-fit: cover; background: var(--photo); }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -5rem;
+    z-index: 20;
+    padding: 0.75rem 1rem;
+    background: var(--text);
+    color: #fff;
+}
+.skip-link:focus { top: 1rem; }
+
+.button {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    background: var(--main);
+    color: #fff;
+    text-decoration: none;
+}
+.button:hover { background: var(--main-dark); }
+
+/* 헤더 */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 2rem;
+    padding: 0.75rem var(--side);
+    background: var(--bg);
+}
+.logo { color: var(--text); font-size: 1.25rem; text-decoration: none; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.site-nav a {
+    display: block;
+    padding: 0.5rem 0;
+    color: var(--text-soft);
+    text-decoration: none;
+}
+.site-nav a:hover { color: var(--text); text-decoration: underline; }
+.menu-toggle { display: none; }
+
+/* 첫 화면: 사진을 위에 넓게, 글은 아래에 */
+.hero { display: grid; gap: 2.5rem; padding-bottom: 5rem; }
+.hero-image { order: -1; height: min(60vh, 34rem); }
+.hero-text { padding: 0 var(--side); }
+.hero h1 { max-width: 20em; font-size: clamp(1.75rem, 4.5vw, 2.875rem); }
+.hero-text p { margin: 1rem 0 2rem; color: var(--text-soft); }
+
+/* 소개 */
+.about {
+    display: grid;
+    gap: 1.5rem;
+    padding: 6rem var(--side);
+    background: var(--bg-deep);
+}
+.about img { aspect-ratio: 4 / 5; }
+.about p { max-width: 34rem; }
+
+/* 꽃 보기 */
+.flowers { padding: 6rem var(--side); }
+.filters { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 1rem 0 2.5rem; }
+.filters button {
+    padding: 0.5rem 0;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: none;
+    color: var(--text-soft);
+}
+.filters button:hover { color: var(--text); }
+.filters button[aria-pressed="true"] { border-color: var(--rose); color: var(--rose); }
+
+.flower-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 3rem 2rem;
+}
+.flower-card[hidden] { display: none; }
+.flower-card img { aspect-ratio: 3 / 4; }
+.flower-card h3 { margin-top: 1.25rem; }
+.flower-card p { color: var(--text-soft); }
+.flower-card .price { margin-top: 0.5rem; color: var(--rose); }
+
+/* 주문 방법 */
+.order { padding: 6rem var(--side); background: var(--main-dark); color: #eef2ee; }
+.order ol { margin: 2rem 0 3rem; counter-reset: step; }
+.order li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.25rem 0;
+    padding: 1.5rem 0;
+    border-top: 1px solid #5d7266;
+    counter-increment: step;
+}
+.order li::before {
+    content: counter(step);
+    font-size: 1.1875rem;
+    line-height: 1.45;
+}
+.order li p { grid-column: 2; color: #cdd8d0; }
+.order .button { background: #eef2ee; color: var(--main-dark); }
+.order .button:hover { background: #fff; }
+.order :focus-visible { outline-color: #fff; }
+
+/* 오시는 길 */
+.visit { padding: 6rem var(--side); }
+.visit dl { display: grid; grid-template-columns: 6rem 1fr; margin: 2rem 0; }
+.visit dt, .visit dd { padding: 0.875rem 0; border-bottom: 1px solid var(--line); }
+.visit dt { color: var(--text-soft); }
+
+/* 푸터 */
+.site-footer {
+    padding: 3rem var(--side);
+    background: var(--bg-deep);
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+}
+
+/* 넓은 화면 */
+@media (min-width: 48rem) {
+    .about {
+        grid-template-columns: 3fr 2fr;
+        grid-template-rows: auto auto 1fr;
+        column-gap: 5rem;
+    }
+    .about h2, .about p { grid-column: 1; }
+    .about img { grid-coluㅠㅠㅠmn: 2; grid-row: 1 / 4; }
+    .order li { grid-template-columns: 2.5rem 12rem 1fr; }
+    .order li p { grid-column: 3; }
+}
+
+/* 모바일 메뉴: main.js가 <html>에 js 클래스를 붙이면 버튼식으로 바뀝니다 */
+@media (max-width: 47.99rem) {
+    .js .menu-toggle {
+        display: block;
+        padding: 0.5rem 0;
+        border: 0;
+        background: none;
+        color: var(--text);
+    }
+    .js .menu-toggle[aria-expanded="false"] + .site-nav { display: none; }
+    .js .site-nav { width: 100%; }
+    .js .site-nav ul { display: block; padding-top: 0.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
