@@ -174,7 +174,7 @@ button { font: inherit; cursor: pointer; }
         column-gap: 5rem;
     }
     .about h2, .about p { grid-column: 1; }
-    .about img { grid-coluㅠㅠㅠmn: 2; grid-row: 1 / 4; }
+    .about img { grid-column: 2; grid-row: 1 / 4; }
     .order li { grid-template-columns: 2.5rem 12rem 1fr; }
     .order li p { grid-column: 3; }
 }
